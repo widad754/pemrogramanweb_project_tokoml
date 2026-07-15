@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f5f6fa;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    background: #111;
+    color: #fff;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+/* HEADER SIDEBAR */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.sidebar-header img {
+    width: 40px;
+}
+
+/* BUTTON CLOSE */
+.btn-close-sidebar {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ================= NAV ================= */
+.sidebar-nav a {
+    display: block;
+    padding: 12px 15px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: #222;
+    color: #fff;
+}
+
+/* ================= OVERLAY ================= */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 900;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ================= MAIN ================= */
+.main-content {
+    margin-left: 0;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+/* ================= NAVBAR ================= */
+.navbar-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#btnToggleSidebar {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ================= CARD ================= */
+.card-box {
+    padding: 15px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.yellow { background: orange; }
+.blue { background: dodgerblue; }
+.green { background: seagreen; }
+.purple { background: purple; }
+
+/* ================= TABLE ================= */
+.table-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+
+    /* Sidebar tetap pakai toggle (TIDAK dipaksa muncul lagi) */
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    /* Kalau sidebar aktif → dorong konten */
+    .sidebar.active ~ .main-content {
+        margin-left: 260px;
+    }
+
+    /* Overlay tidak dipakai di PC */
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
